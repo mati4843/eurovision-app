@@ -288,7 +288,7 @@ async function showSong(rowIndex) {
   <iframe
     src="https://www.youtube-nocookie.com/embed/${videoId}"
     width="100%"
-    height="315"
+    height="100%"
     frameborder="0"
     referrerpolicy="strict-origin"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
