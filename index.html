@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eurovision App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/6.6.6/css/flag-icons.min.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+  <span class="logo" onclick="navigateTo('home')" style="cursor:pointer">🎤 Eurovision</span>
+  <div class="nav-links">
+    <button class="nav-btn" id="nav-home" onclick="navigateTo('home')">Home</button>
+    <button class="nav-btn" id="nav-browse" onclick="navigateTo('browse')">Browse</button>
+    <button class="nav-btn" id="nav-stats" onclick="navigateTo('stats')">Stats</button>
+    <button class="nav-btn" id="nav-session" onclick="startSessionSetup()">Session</button>
+  </div>
+  <input type="text" id="searchBar" placeholder="Search songs, artists, countries...">
+</nav>
+
+  <!-- PAGE: HOME -->
+  <div id="page-home" class="page">
+    <div class="home-hero">
+      <div class="home-hero-text">
+        <div class="home-title">Your Eurovision<br>Universe</div>
+        <div class="home-subtitle">Marcin & Mati's personal rating database</div>
+      </div>
+    </div>
+    <div id="home-stats" class="stats-row"></div>
+    <div class="section-title">🔥 Recently Added</div>
+    <div id="home-recent"></div>
+  </div>
+
+  <!-- PAGE: BROWSE -->
+  <div id="page-browse" class="page hidden">
+    <div class="browse-header">
+      <h2 class="page-title">Browse</h2>
+      <div class="filter-bar">
+        <select id="filterYear" onchange="applyFilters()">
+          <option value="">All Years</option>
+        </select>
+        <select id="filterCountry" onchange="applyFilters()">
+          <option value="">All Countries</option>
+        </select>
+        <select id="filterPlaylist" onchange="applyFilters()">
+          <option value="">All Songs</option>
+          <option value="playlist">Playlist Only ✅</option>
+          <option value="unrated">Unrated Only</option>
+        </select>
+        <select id="sortBy" onchange="applyFilters()">
+          <option value="default">Sort: Default</option>
+          <option value="rating-desc">Sort: Rating ↓</option>
+          <option value="rating-asc">Sort: Rating ↑</option>
+          <option value="year-desc">Sort: Year ↓</option>
+          <option value="year-asc">Sort: Year ↑</option>
+        </select>
+        <button class="clear-btn" onclick="clearFilters()">Clear</button>
+      </div>
+    </div>
+    <div id="browse-count" class="page-subtitle"></div>
+    <div id="song-list"></div>
+  </div>
+
+  <!-- PAGE: SONG DETAIL -->
+  <div id="page-song" class="page hidden">
+    <div id="song-detail"></div>
+  </div>
+
+  <!-- PAGE: YEAR -->
+  <div id="page-year" class="page hidden">
+    <div id="year-detail"></div>
+  </div>
+
+  <!-- PAGE: COUNTRY -->
+  <div id="page-country" class="page hidden">
+    <div id="country-detail"></div>
+  </div>
+
+  <!-- PAGE: STATS -->
+  <div id="page-stats" class="page hidden">
+    <div id="stats-content"></div>
+  </div>
+
+<!-- PAGE: SESSION -->
+<div id="page-session" class="page hidden">
+  <div id="session-content">
+    <div class="coming-soon">
+      <div class="coming-soon-icon">🎬</div>
+      <h2>Session Mode</h2>
+      <p>Rate songs together in real time during your watch sessions. Coming soon!</p>
+    </div>
+  </div>
+</div>
+
+  <script src="sheets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
