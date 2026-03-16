@@ -850,3 +850,36 @@ nav {
   letter-spacing: 3px;
   margin-bottom: 24px;
 }
+
+.yt-player {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.yt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  margin: 16px 0;
+  border-radius: 50px;
+  background: #ff0000;
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.yt-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}

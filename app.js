@@ -240,7 +240,7 @@ function renderSongList(songs) {
 }
 
 // ── Song Detail ───────────────────────────────────────────
-function showSong(rowIndex) {
+async function showSong(rowIndex) {
   const song = allSongs.find(s => s.rowIndex === parseInt(rowIndex));
 
   document.getElementById('song-detail').innerHTML = `
@@ -273,10 +273,38 @@ function showSong(rowIndex) {
       </div>
     </div>
     ${song.onPlaylist ? '<div class="playlist-badge">✅ On your playlist</div>' : ''}
+    <div class="yt-player" id="yt-player">
+      <div style="color:var(--muted);font-size:0.9rem;padding:16px">Loading player...</div>
+    </div>
   `;
 
   navigateTo('song');
+
+  const videoId = await searchYouTube(song.artist, song.title, song.year);
+  const playerDiv = document.getElementById('yt-player');
+
+  if (videoId) {
+    playerDiv.innerHTML = `
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/${videoId}"
+    width="100%"
+    height="315"
+    frameborder="0"
+    referrerpolicy="strict-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+  <a class="yt-btn" href="https://www.youtube.com/watch?v=${videoId}" target="_blank">
+    ▶ Watch on YouTube
+  </a>
+`;
+  } else {
+    playerDiv.innerHTML = `
+      <p style="color:var(--muted);padding:16px">Video not found</p>
+    `;
+  }
 }
+  
 
 // ── Year Page ─────────────────────────────────────────────
 function showYear(year) {
@@ -778,3 +806,4 @@ function renderSessionSummary() {
     </div>
   `;
 }
+  
